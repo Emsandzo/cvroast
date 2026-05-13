@@ -84,11 +84,11 @@ const T = {
     ba_title: "Avant / Après", before_label: "❌ Avant CVRoast", after_label: "✅ Après CVRoast",
     reviews_title: "Ce qu'en disent nos utilisateurs",
     pricing_title: "Tarifs simples et honnêtes",
-    free_label: "Gratuit", free_price: "0€", free_features: ["2 analyses d'essai", "Score de CV basique", "Résumé des points faibles"],
-    ess_label: "Essentiel", ess_price: "4,99€/mois", ess_badge: "⭐ Le plus populaire", ess_features: ["Analyses CV illimitées", "Chat IA illimité", "Réécriture CV (3x/jour)", "Lettre de motivation IA", "Analyse FR/LU/CH"],
-    cta_ess: "Choisir Essentiel",
-    pro_label: "Pro", pro_price: "8,99€/mois", pro_badge: "🎉 7 jours gratuits", pro_trial: "Essai gratuit 7 jours, puis 4,99€/mois", pro_features: ["Analyses illimitées", "Analyse détaillée FR/LU/CH", "Conseils personnalisés", "Chat IA illimité", "Réécriture de phrases", "Annulation à tout moment"],
-    cta_free: "Commencer gratuitement", cta_pro: "Choisir Pro",
+    w_badge: "🎉 Offre de lancement", w_label: "Bienvenue", w_price: "2,99€", w_period: "premier mois", w_then: "puis 4,99€/mois",
+    w_features: ["Analyses illimitées", "Analyse FR/LU/CH", "Conseils personnalisés", "Chat IA illimité", "Réécriture de phrases"],
+    free_label: "Gratuit", free_price: "0€", free_features: ["3 analyses/mois", "Score basique", "Points faibles"],
+    pro_label: "Pro", pro_price: "4,99€/mois", pro_features: ["Analyses illimitées", "Analyse détaillée", "Conseils personnalisés", "Chat IA illimité", "Réécriture de phrases"],
+    cta_free: "Commencer gratuitement", cta_w: "Profiter de l'offre", cta_pro: "Passer Pro",
     footer: "Fait avec 🔥 pour la France, le Luxembourg et la Suisse",
     countries: "🇫🇷 France · 🇱🇺 Luxembourg · 🇨🇭 Suisse",
     err: "Merci de soumettre un CV 😅",
@@ -114,11 +114,11 @@ const T = {
     ba_title: "Before / After", before_label: "❌ Before CVRoast", after_label: "✅ After CVRoast",
     reviews_title: "What our users say",
     pricing_title: "Simple, honest pricing",
-    free_label: "Free", free_price: "€0", free_features: ["2 trial analyses", "Basic CV score", "Weak points summary"],
-    ess_label: "Essential", ess_price: "€4.99/month", ess_badge: "⭐ Most popular", ess_features: ["Unlimited CV analyses", "Unlimited AI chat", "CV rewriting (3x/day)", "AI cover letter", "FR/LU/CH analysis"],
-    cta_ess: "Choose Essential",
-    pro_label: "Pro", pro_price: "€8.99/month", pro_badge: "🎉 7-day free trial", pro_trial: "7-day free trial, then €4.99/month", pro_features: ["Unlimited analyses", "Detailed FR/LU/CH analysis", "Personalized advice", "Unlimited AI chat", "Sentence rewriting", "Cancel anytime"],
-    cta_free: "Start for free", cta_pro: "Choose Pro",
+    w_badge: "🎉 Launch offer", w_label: "Welcome", w_price: "€2.99", w_period: "first month", w_then: "then €4.99/month",
+    w_features: ["Unlimited analyses", "FR/LU/CH analysis", "Personalized advice", "Unlimited AI chat", "Sentence rewriting"],
+    free_label: "Free", free_price: "€0", free_features: ["3 analyses/month", "Basic score", "Weak points"],
+    pro_label: "Pro", pro_price: "€4.99/month", pro_features: ["Unlimited analyses", "Detailed analysis", "Personalized advice", "Unlimited AI chat", "Sentence rewriting"],
+    cta_free: "Start for free", cta_w: "Get the offer", cta_pro: "Go Pro",
     footer: "Made with 🔥 for France, Luxembourg and Switzerland",
     countries: "🇫🇷 France · 🇱🇺 Luxembourg · 🇨🇭 Switzerland",
     err: "Please submit a CV 😅",
@@ -477,23 +477,29 @@ export default function CVRoast() {
               </ul>
               <button className="bs" style={{ width: "100%" }} onClick={() => setSection("upload")}>{t.cta_free}</button>
             </div>
-            <div className="card" style={{ position: "relative", border: "1px solid #f59e0b" }}>
-              <div style={{ position: "absolute", top: "-11px", left: "50%", transform: "translateX(-50%)", background: "#f59e0b", color: "#000", padding: "3px 14px", borderRadius: "16px", fontSize: "11px", fontFamily: "'DM Sans',sans-serif", fontWeight: 600, whiteSpace: "nowrap" }}>{t.ess_badge}</div>
-              <div className="dm" style={{ fontSize: "11px", color: "#f59e0b", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "7px" }}>{t.ess_label}</div>
-              <div className="pf" style={{ fontSize: "38px", fontWeight: 900, marginBottom: "20px" }}>{t.ess_price}</div>
+            <div className="card wl" style={{ position: "relative" }}>
+              <div style={{ position: "absolute", top: "-11px", left: "50%", transform: "translateX(-50%)", background: "#f59e0b", color: "#000", padding: "3px 14px", borderRadius: "16px", fontSize: "11px", fontFamily: "'DM Sans',sans-serif", fontWeight: 600, whiteSpace: "nowrap" }}>{t.w_badge}</div>
+              <div className="dm" style={{ fontSize: "11px", color: "#f59e0b", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "7px" }}>{t.w_label}</div>
+              <div style={{ display: "flex", alignItems: "flex-end", gap: "5px", marginBottom: "3px" }}>
+                <div className="pf" style={{ fontSize: "38px", fontWeight: 900 }}>{t.w_price}</div>
+                <div className="dm" style={{ fontSize: "12px", color: "#888", paddingBottom: "7px" }}>/ {t.w_period}</div>
+              </div>
+              <div className="dm" style={{ fontSize: "12px", color: "#666", marginBottom: "20px" }}>{t.w_then}</div>
               <ul style={{ listStyle: "none", marginBottom: "26px" }}>
-                {t.ess_features.map((f,i) => <li key={i} className="dm" style={{ fontSize: "13px", color: "#ccc", padding: "6px 0", borderBottom: "1px solid #2a2a2a", display: "flex", gap: "7px" }}><span style={{color:"#f59e0b"}}>✓</span>{f}</li>)}
+                {t.w_features.map((f,i) => <li key={i} className="dm" style={{ fontSize: "13px", color: "#ccc", padding: "6px 0", borderBottom: "1px solid #2a2a2a", display: "flex", gap: "7px" }}><span style={{color:"#f59e0b"}}>✓</span>{f}</li>)}
               </ul>
-              <button style={{ background: "#f59e0b", color: "#000", border: "none", padding: "13px", width: "100%", borderRadius: "4px", fontFamily: "'DM Sans',sans-serif", fontSize: "14px", fontWeight: 600, cursor: "pointer" }} onClick={() => window.open("https://buy.stripe.com/aFa5kFglv2GAf81aIkcIE02", "_blank")}>{t.cta_ess}</button>
+              <button style={{ background: "#f59e0b", color: "#000", border: "none", padding: "13px", width: "100%", borderRadius: "4px", fontFamily: "'DM Sans',sans-serif", fontSize: "14px", fontWeight: 600, cursor: "pointer" }} onClick={() => window.open("https://buy.stripe.com/test_7sY9AVgmb7ee9Ct4vE1kA00", "_blank")}>{t.cta_w}</button>
             </div>
-            <div className="card ft" style={{ position: "relative" }}>
-              <div style={{ position: "absolute", top: "-11px", left: "50%", transform: "translateX(-50%)", background: "#ff4500", color: "#fff", padding: "3px 14px", borderRadius: "16px", fontSize: "11px", fontFamily: "'DM Sans',sans-serif", fontWeight: 600, whiteSpace: "nowrap" }}>🚀 Tout illimité</div>
-              <div className="dm" style={{ fontSize: "11px", color: "#ff4500", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "7px" }}>{t.pro_label}</div>
+            <div className="card ft">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "7px" }}>
+                <div className="dm" style={{ fontSize: "11px", color: "#ff4500", letterSpacing: "1px", textTransform: "uppercase" }}>{t.pro_label}</div>
+                <span className="dm" style={{ background: "#ff4500", color: "white", padding: "2px 9px", borderRadius: "16px", fontSize: "10px" }}>Popular</span>
+              </div>
               <div className="pf" style={{ fontSize: "38px", fontWeight: 900, marginBottom: "20px" }}>{t.pro_price}</div>
               <ul style={{ listStyle: "none", marginBottom: "26px" }}>
                 {t.pro_features.map((f,i) => <li key={i} className="dm" style={{ fontSize: "13px", color: "#ccc", padding: "6px 0", borderBottom: "1px solid #2a2a2a", display: "flex", gap: "7px" }}><span style={{color:"#ff4500"}}>✓</span>{f}</li>)}
               </ul>
-              <button className="bp" style={{ width: "100%", padding: "13px" }} onClick={() => window.open("https://buy.stripe.com/6oU28tfhrdlef816s4cIE03", "_blank")}>{t.cta_pro}</button>
+              <button className="bp" style={{ width: "100%" }} onClick={() => window.open("https://buy.stripe.com/test_aFa8wRee3dCCdSJaU21kA01", "_blank")}>{t.cta_pro}</button>
             </div>
           </div>
         </section>
